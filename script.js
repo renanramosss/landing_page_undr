@@ -1,23 +1,16 @@
-// =====================================================
-// UNDR - Funcionalidades em JavaScript
-// Arquivo: js/script.js
-// =====================================================
-
-// Número do WhatsApp da loja: DDI + DDD + número, só dígitos.
-// Exemplo: "5581999999999". TROQUE pelo número real!
 const WHATSAPP_NUMERO = "5500000000000";
 
 // Link do Instagram da marca
 const INSTAGRAM_URL = "https://www.instagram.com/undr.sneakers";
 
-// Nomes das classes que o CSS precisa ter (combine com quem faz o CSS)
-const CLASSE_MENU_ABERTO = "aberto";       // aplicada no <nav id="menu">
-const CLASSE_DEPOIMENTO_ATIVO = "ativo";   // aplicada no depoimento visível
+// Nomes das classes
+const CLASSE_MENU_ABERTO = "aberto";       
+const CLASSE_DEPOIMENTO_ATIVO = "ativo";   
 
 // Tempo entre um depoimento e outro (em milissegundos)
 const TEMPO_AUTOPLAY = 6000;
 
-// 1. MENU HAMBÚRGUER (celular)
+//MENU HAMBÚRGUER (celular)
 
 const menuBotao = document.querySelector("#menu-botao");
 const menu = document.querySelector("#menu");
@@ -56,18 +49,18 @@ if (menuBotao && menu) {
   });
 }
 
-// 2. CARROSSEL DE DEPOIMENTOS
+//CARROSSEL DE DEPOIMENTOS
 
 const depoimentos = document.querySelectorAll(".depoimento");
 const setaAnterior = document.querySelector("#seta-anterior");
 const setaProxima = document.querySelector("#seta-proxima");
 const carrossel = document.querySelector(".carrossel");
 
-let indiceAtual = 0;   // posição do depoimento que está aparecendo
-let temporizador;      // guarda o "relógio" do autoplay
+let indiceAtual = 0;   
+let temporizador;      
 
 function mostrarDepoimento(indice) {
-  // Se passou do último, volta para o primeiro (e vice-versa)
+  
   if (indice < 0) {
     indice = depoimentos.length - 1;
   }
@@ -75,7 +68,7 @@ function mostrarDepoimento(indice) {
     indice = 0;
   }
 
-  // Só o depoimento da posição "indice" recebe a classe ativa
+  
   depoimentos.forEach(function (depoimento, posicao) {
     depoimento.classList.toggle(CLASSE_DEPOIMENTO_ATIVO, posicao === indice);
   });
@@ -126,7 +119,7 @@ if (depoimentos.length > 0) {
   iniciarAutoplay();
 }
 
-// 3. ROLAGEM SUAVE NOS LINKS INTERNOS (#colecao, #ofertas...)
+//ROLAGEM NOS LINKS INTERNOS
 
 const linksInternos = document.querySelectorAll('a[href^="#"]');
 
@@ -146,7 +139,7 @@ linksInternos.forEach(function (link) {
   }
 });
 
-// 4. BOTÕES DE OFERTAS E CONTATO (WhatsApp e Instagram)
+//BOTÕES DE OFERTAS E CONTATO (WhatsApp e Instagram)
 
 function criarLinkWhatsApp(mensagem) {
   // encodeURIComponent troca espaços e acentos por códigos aceitos em links
